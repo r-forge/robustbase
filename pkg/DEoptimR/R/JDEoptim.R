@@ -289,9 +289,9 @@ JDEoptim <- function(lower, upper, fn, constr = NULL, meq = 0, eps = 1e-5,
             trial <- handle.bounds(performReproduction(), X.base)
 
             eval(child)
-
-            x.best.ind <- which.best(fpop)
         }
+
+        x.best.ind <- which.best(fpop)
 
         converge <- eval(conv)
         if (trace && (iteration %% triter == 0))
