@@ -243,6 +243,7 @@ JDEoptim <- function(lower, upper, fn, constr = NULL, meq = 0, eps = 1e-5,
     }
 
     popIndex <- 1:NP
+    NPm1 <- NP - 1
     x.best.ind <- which.best(fpop)
     converge <- eval(conv)
     rule <- if (has_constraints)
@@ -281,7 +282,9 @@ JDEoptim <- function(lower, upper, fn, constr = NULL, meq = 0, eps = 1e-5,
             # DE/rand/1/either-or/bin
             X.i <- pop[, i]
             # Randomly pick 3 vectors all different from target vector
-            r <- sample(popIndex[-i], 3)
+#             r <- sample(popIndex[-i], 3)
+            r <- sample.int(NPm1, 3)
+            r <- r + (r >= i)
             X.base <- pop[, r[1L]]
             X.r1 <- pop[, r[2L]]
             X.r2 <- pop[, r[3L]]
