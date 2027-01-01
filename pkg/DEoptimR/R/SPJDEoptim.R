@@ -326,6 +326,7 @@ SPJDEoptim <- function(
     )
 
     pop_index <- 1:NP
+    NPm1 <- NP - 1
     x_best_ind <- which_best(fpop)
     converge <- eval(conv)
     rule <- if (has_constraints)
@@ -364,7 +365,8 @@ SPJDEoptim <- function(
             # DE/rand/1/either-or/bin
             X_i <- pop[, i]
             # Randomly pick 3 vectors all different from target vector
-            r <- sample(pop_index[-i], 3)
+            r <- sample.int(NPm1, 3)
+            r <- r + (r >= i)
             X_base <- pop[, r[1L]]
             X_r1 <- pop[, r[2L]]
             X_r2 <- pop[, r[3L]]
